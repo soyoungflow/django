@@ -3,22 +3,22 @@ from .models import Question, Choice
 
 
 
-
+# Choice 인라인 (Tabular 형식)
 class ChoiceInline(admin.TabularInline):
     model = Choice
     extra = 3
 
-
+# Question 모델 커스터마이징
 class QuestionAdmin(admin.ModelAdmin):
-    # ...
-    search_fields = ["question_text"]
-    list_filter = ["pub_date"]
-    list_display = ["question_text", "pub_date", "was_published_recently"]
     fieldsets = [
-        (None, {"fields": ["question_text"]}),
-        ("Date information", {"fields": ["pub_date"], "classes": ["collapse"]}),
+        ("제목", {"fields": ["question_text"]}),
+        ("날짜정보", {"fields": ["pub_date"], "classes": ["collapse"]}),
     ]
     inlines = [ChoiceInline]
+    list_display = ["question_text", "pub_date", "was_published_recently"]
+    list_filter = ["pub_date"]
+    search_fields = ["question_text"]
 
-
+# 등록
 admin.site.register(Question, QuestionAdmin)
+admin.site.register(Choice)

@@ -6,7 +6,7 @@ from django.urls import reverse,reverse_lazy
 from django.views import generic
 from django.views.generic.edit import CreateView
 from django.utils import timezone
-from .models import Choice, Question, Contact
+from .models import Choice, Question
 
 
 class IndexView(generic.ListView):
@@ -14,7 +14,6 @@ class IndexView(generic.ListView):
     context_object_name = "latest_question_list"
 
     def get_queryset(self):
-        print("DEBUG: IndexView.get_queryset CALLED")
         return (
                 Question.objects
                 .filter(pub_date__lte=timezone.now())
@@ -58,15 +57,22 @@ def vote(request, question_id):
         return HttpResponseRedirect(reverse("polls:results", args=(question.id,)))
 
 
-
-
-class ContactCreateView(CreateView):
-    model = Contact
-    fields = ['name', 'phone_number']  
+class QuestionCreateView(CreateView):
+    model = Question
+    fields = ["question_text", "pub_date"]  
     # 여기에서 어떤 입력 필드를 폼에 표시할지 지정
-    
     template_name = 'polls/contact_form.html'
-    success_url = reverse_lazy('success')
+    success_url = reverse_lazy('polls:index')
 
-print("모듈속성목록",dir(generic)) 
+class QuestionUpdateView(generic.UpdateView):
+    model = Question
+    fields = ["question_text", "pub_date"]
+    template_name = "polls/contact_form.html"
+    success_url = reverse_lazy("polls:index")
+
+class QuestionDeleteView(generic.DeleteView):
+    model = Question
+    template_name = "polls/delete.html"
+    success_url = reverse_lazy("polls:index")
+
 # 제너릭안에 속성을 화면에 표시

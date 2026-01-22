@@ -1,0 +1,37 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% include "polls/head.html" %} 
+</head>
+<body>
+    <main>
+    {% block content %}
+    {% include "polls/header.html" %}
+        <div class="header">
+        <img src="{% static 'polls/images/icon.jpg' %}" alt="아이콘" class="icon" />
+        <h2>설문 목록</h2>
+        </div>
+        <h1>최근 질문</h1>
+        {% if latest_question_list %}
+            <ul>
+            {% for question in latest_question_list %}
+            <li><a href="{% url 'polls:detail' question.id %}">{{ question.question_text }}</a></li>
+            <a href="{% url 'polls:question_create' %}" class="button create">추가 질문 등록</a>
+            <a href="{% url 'polls:question_update' question.id %}" class="button update">수정</a>
+            <a href="{% url 'polls:question_delete' question.id %}" class="button delete">삭제</a>
+            </ul>
+        {% endfor %}
+        {% else %}
+        <p>No polls are available.</p>
+        {% endif %}
+        </main>
+    {% endblock %}
+    {% include "polls/footer.html" %}
+        
+
+
+    
+</body>
+</html>

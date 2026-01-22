@@ -31,6 +31,5 @@ class Choice(models.Model):
     def __str__(self):
         return self.choice_text
     
-class Contact(models.Model):
-    name = models.CharField(max_length=100)         # 사용자 이름
-    phone_number = models.CharField(max_length=20)  # 전화번호
+
+
